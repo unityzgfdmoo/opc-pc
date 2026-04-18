@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字人演示系统 | Digital Human</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="particles-bg" id="particles"></div>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="20" cy="16" r="8" fill="currentColor"/>
+                    <path d="M8 36C8 28 13 24 20 24C27 24 32 28 32 36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <span class="logo-text">Digital Human</span>
+        </div>
+        <h1 class="header-title">数字人实时交互演示系统</h1>
+    </header>
+
+    <main class="main-container">
+        <div class="digital-human-section">
+            <div class="canvas-container">
+                <canvas id="digitalHumanCanvas" width="400" height="500"></canvas>
+                <div class="canvas-glow"></div>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">待机中</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-section">
+            <div class="control-panel">
+                <section class="control-group">
+                    <h3 class="group-title">
+                        <span class="group-icon">😀</span>
+                        表情选择
+                    </h3>
+                    <div class="expression-grid" id="expressionGrid">
+                        <button class="expression-btn active" data-expression="neutral" title="自然">
+                            <div class="expression-preview neutral"></div>
+                            <span>自然</span>
+                        </button>
+                        <button class="expression-btn" data-expression="happy" title="开心">
+                            <div class="expression-preview happy"></div>
+                            <span>开心</span>
+                        </button>
+                        <button class="expression-btn" data-expression="sad" title="悲伤">
+                            <div class="expression-preview sad"></div>
+                            <span>悲伤</span>
+                        </button>
+                        <button class="expression-btn" data-expression="surprised" title="惊讶">
+                            <div class="expression-preview surprised"></div>
+                            <span>惊讶</span>
+                        </button>
+                        <button class="expression-btn" data-expression="angry" title="生气">
+                            <div class="expression-preview angry"></div>
+                            <span>生气</span>
+                        </button>
+                        <button class="expression-btn" data-expression="thinking" title="思考">
+                            <div class="expression-preview thinking"></div>
+                            <span>思考</span>
+                        </button>
+                    </div>
+                    <div class="intensity-slider">
+                        <label>表情强度</label>
+                        <input type="range" id="intensitySlider" min="0" max="100" value="80">
+                        <span class="intensity-value" id="intensityValue">80%</span>
+                    </div>
+                </section>
+
+                <section class="control-group">
+                    <h3 class="group-title">
+                        <span class="group-icon">🤚</span>
+                        动作选择
+                    </h3>
+                    <div class="action-grid" id="actionGrid">
+                        <button class="action-btn active" data-action="idle1" title="待机1">
+                            <span>待机1</span>
+                        </button>
+                        <button class="action-btn" data-action="idle2" title="待机2">
+                            <span>待机2</span>
+                        </button>
+                        <button class="action-btn" data-action="idle3" title="待机3">
+                            <span>待机3</span>
+                        </button>
+                        <button class="action-btn" data-action="wave" title="挥手">
+                            <span>挥手</span>
+                        </button>
+                        <button class="action-btn" data-action="point" title="指向">
+                            <span>指向</span>
+                        </button>
+                        <button class="action-btn" data-action="nod" title="点头">
+                            <span>点头</span>
+                        </button>
+                        <button class="action-btn" data-action="shrug" title="耸肩">
+                            <span>耸肩</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="control-group">
+                    <h3 class="group-title">
+                        <span class="group-icon">🎤</span>
+                        语音设置
+                    </h3>
+                    <div class="speech-controls">
+                        <div class="slider-control">
+                            <label>语速</label>
+                            <input type="range" id="speechRate" min="0.5" max="2" step="0.1" value="1">
+                            <span class="slider-value" id="speechRateValue">1.0x</span>
+                        </div>
+                        <div class="slider-control">
+                            <label>音调</label>
+                            <input type="range" id="speechPitch" min="0.5" max="2" step="0.1" value="1">
+                            <span class="slider-value" id="speechPitchValue">1.0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="control-group">
+                    <h3 class="group-title">
+                        <span class="group-icon">💬</span>
+                        对话交互
+                    </h3>
+                    <div class="preset-buttons" id="presetButtons">
+                        <button class="preset-btn" data-text="你好，很高兴认识你！">👋 打招呼</button>
+                        <button class="preset-btn" data-text="我叫小智，是一名数字人助手。">自我介绍</button>
+                        <button class="preset-btn" data-text="我可以帮助回答各种问题，提供信息和帮助。">功能介绍</button>
+                        <button class="preset-btn" data-text="今天天气真不错，心情也很棒！">情感表达</button>
+                        <button class="preset-btn" data-text="谢谢你的观看，希望你喜欢这个演示！">结束语</button>
+                    </div>
+                    <div class="custom-input-area">
+                        <textarea id="customText" placeholder="输入自定义对话内容..." rows="3"></textarea>
+                        <div class="input-buttons">
+                            <button class="btn btn-primary" id="speakBtn">
+                                <span class="btn-icon">▶</span> 播放
+                            </button>
+                            <button class="btn btn-secondary" id="stopBtn">
+                                <span class="btn-icon">■</span> 停止
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="status-bar">
+        <div class="status-item">
+            <span class="status-label">状态</span>
+            <span class="status-value" id="currentState">待机</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">FPS</span>
+            <span class="status-value" id="fpsDisplay">60</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">唇形同步</span>
+            <span class="status-value" id="lipSyncStatus">关闭</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">表情</span>
+            <span class="status-value" id="currentExpression">自然</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">动作</span>
+            <span class="status-value" id="currentAction">待机1</span>
+        </div>
+    </footer>
+
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>
